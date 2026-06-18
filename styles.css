@@ -392,6 +392,27 @@ main { max-width: 1180px; margin: 0 auto; padding: 34px 5vw 120px; }
 .quiz-mode .revealed .reply-suggestion:not(.hidden) { display: grid; }
 .quiz-mode .revealed .reveal-button { display: none; }
 
+.simple-mode .scene-badge,
+.simple-mode .kana,
+.simple-mode .romaji,
+.simple-mode .note,
+.simple-mode .reply-suggestion {
+  display: none;
+}
+
+.simple-mode .speak-area {
+  padding-bottom: 12px;
+}
+
+.simple-mode .explanation {
+  min-height: 0;
+  padding-top: 11px;
+}
+
+.simple-mode .phrase-card {
+  padding-top: 14px;
+}
+
 .now-playing {
   position: fixed;
   z-index: 20;

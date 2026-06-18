@@ -115,8 +115,17 @@ const replySuggestions = {
   79: { jp: "この近くの公園がおすすめです", en: "I recommend the nearby park." }
 };
 
-const categoryIcons = { 全部: "✦", 基础: "あ", 回复: "答", 认识: "人", 餐厅: "箸", 购物: "袋", 交通: "駅", 酒店: "宿", 聊天: "話", 建议: "提", 求助: "助" };
+const easyPhrasePool = [2, 4, 5, 6, 7, 53, 55, 56, 57, 58, 59, 61, 63, 64, 66, 39, 41, 42, 44, 45, 47, 48, 16, 18, 20, 28, 29, 49];
+const now = new Date();
+const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+const dailyStart = (dayNumber * 5) % easyPhrasePool.length;
+const dailyPhraseIds = new Set(
+  Array.from({ length: 5 }, (_, index) => easyPhrasePool[(dailyStart + index) % easyPhrasePool.length])
+);
+
+const categoryIcons = { 今日5句: "日", 全部: "✦", 基础: "あ", 回复: "答", 认识: "人", 餐厅: "箸", 购物: "袋", 交通: "駅", 酒店: "宿", 聊天: "話", 建议: "提", 求助: "助" };
 const categoryTitles = {
+  今日5句: ["轻量学习", "今天只记这五句"],
   全部: ["全部场景", "马上能用的日语"],
   基础: ["日常基础", "先记住这几句"],
   回复: ["简单回应", "最短也最自然的回复"],
@@ -131,11 +140,12 @@ const categoryTitles = {
 };
 
 const state = {
-  category: "基础",
+  category: "今日5句",
   query: "",
   speed: 0.88,
   repeat: false,
   quiz: false,
+  detailed: false,
   favoritesOnly: false,
   favorites: new Set(JSON.parse(localStorage.getItem("jp-favorites") || "[]")),
   practiced: new Set(),
@@ -186,7 +196,10 @@ function filteredPhrases() {
   const query = state.query.trim().toLowerCase();
   return phrases.filter(phrase => {
     const reply = replySuggestions[phrase.id];
-    const categoryMatch = state.category === "全部" || phrase.category === state.category;
+    const categoryMatch =
+      state.category === "全部" ||
+      (state.category === "今日5句" && dailyPhraseIds.has(phrase.id)) ||
+      phrase.category === state.category;
     const favoriteMatch = !state.favoritesOnly || state.favorites.has(phrase.id);
     const queryMatch = !query || [phrase.jp, phrase.kana, phrase.romaji, phrase.en, phrase.note, reply?.jp, reply?.en]
       .filter(Boolean)
@@ -198,6 +211,7 @@ function filteredPhrases() {
 function render() {
   renderCategories();
   document.body.classList.toggle("quiz-mode", state.quiz);
+  document.body.classList.toggle("simple-mode", !state.detailed);
   const [meta, title] = categoryTitles[state.category];
   document.querySelector("#resultMeta").textContent = state.favoritesOnly ? "我的收藏" : meta;
   document.querySelector("#sectionTitle").textContent = state.favoritesOnly ? "重点反复练" : title;
@@ -295,7 +309,7 @@ function stopSpeaking(cancel = true) {
 
 function updateProgress() {
   const count = state.practiced.size;
-  const target = 10;
+  const target = 5;
   const percentage = Math.min(100, Math.round(count / target * 100));
   document.querySelector("#todayCount").textContent = count;
   document.querySelector("#progressText").textContent = `${percentage}%`;
@@ -323,6 +337,13 @@ document.querySelector("#repeatButton").addEventListener("click", event => {
 document.querySelector("#quizButton").addEventListener("click", event => {
   state.quiz = !state.quiz;
   event.currentTarget.setAttribute("aria-pressed", String(state.quiz));
+  render();
+});
+
+document.querySelector("#detailButton").addEventListener("click", event => {
+  state.detailed = !state.detailed;
+  event.currentTarget.setAttribute("aria-pressed", String(state.detailed));
+  event.currentTarget.textContent = state.detailed ? "－ 收起" : "＋ 详情";
   render();
 });
 
