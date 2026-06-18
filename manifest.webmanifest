@@ -1,0 +1,18 @@
+{
+  "name": "日语点读 · Tap Japanese",
+  "short_name": "日语点读",
+  "description": "点击常用日语对话，听发音并跟读练习。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f0e8",
+  "theme_color": "#f6f0e8",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

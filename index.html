@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f0e8" />
+    <meta name="description" content="点击日语常用对话，听发音、看英文解释并跟读练习。" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>日语点读 · Tap Japanese</title>
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="hero">
+      <nav>
+        <div class="brand">
+          <span class="brand-mark">あ</span>
+          <span>日语点读</span>
+        </div>
+        <button id="installButton" class="install-button hidden" type="button">安装 App</button>
+      </nav>
+
+      <div class="hero-copy">
+        <p class="eyebrow">TAP · LISTEN · REPEAT</p>
+        <h1>一句一句，<br /><em>把日语说出口。</em></h1>
+        <p class="subtitle">点卡片听日语发音。慢速听清楚，跟读三遍，再用自测模式检验自己。</p>
+      </div>
+
+      <div class="daily-card">
+        <div>
+          <span class="daily-label">今日已练</span>
+          <strong><span id="todayCount">0</span> 句</strong>
+        </div>
+        <div class="progress-ring" id="progressRing" aria-label="今日进度">
+          <span id="progressText">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="学习控制">
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索日语、英文或罗马音…" autocomplete="off" />
+        </label>
+
+        <div class="settings-row">
+          <div class="segment" aria-label="语速">
+            <button class="speed-button active" data-speed="0.88" type="button">正常</button>
+            <button class="speed-button" data-speed="0.58" type="button">慢速</button>
+          </div>
+          <button id="repeatButton" class="tool-button" type="button" aria-pressed="false">↻ 读 3 遍</button>
+          <button id="quizButton" class="tool-button" type="button" aria-pressed="false">◉ 自测</button>
+        </div>
+      </section>
+
+      <section class="category-strip" id="categoryStrip" aria-label="对话场景"></section>
+
+      <section class="section-heading">
+        <div>
+          <p id="resultMeta">日常基础</p>
+          <h2 id="sectionTitle">马上能用的日语</h2>
+        </div>
+        <button id="favoritesButton" class="favorites-filter" type="button" aria-pressed="false">♡ 收藏</button>
+      </section>
+
+      <section id="phraseGrid" class="phrase-grid" aria-live="polite"></section>
+      <div id="emptyState" class="empty-state hidden">
+        <span>空</span>
+        <h3>没有找到匹配的句子</h3>
+        <p>换个关键词或场景试试。</p>
+      </div>
+    </main>
+
+    <div id="nowPlaying" class="now-playing hidden" role="status">
+      <div class="sound-bars"><i></i><i></i><i></i></div>
+      <div>
+        <small>正在播放</small>
+        <strong id="nowPlayingText"></strong>
+      </div>
+      <button id="stopButton" type="button" aria-label="停止播放">×</button>
+    </div>
+
+    <template id="phraseTemplate">
+      <article class="phrase-card" tabindex="0">
+        <div class="card-top">
+          <span class="scene-badge"></span>
+          <button class="favorite-button" type="button" aria-label="收藏">♡</button>
+        </div>
+        <button class="speak-area" type="button">
+          <span class="play-icon">▶</span>
+          <span class="japanese"></span>
+          <span class="kana"></span>
+          <span class="romaji"></span>
+        </button>
+        <div class="explanation">
+          <p class="english"></p>
+          <p class="note"></p>
+          <button class="reveal-button" type="button">显示答案</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
