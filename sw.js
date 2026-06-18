@@ -1,4 +1,4 @@
-const CACHE = "tap-japanese-v1";
+const CACHE = "tap-japanese-v2";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {

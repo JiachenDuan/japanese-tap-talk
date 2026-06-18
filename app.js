@@ -57,19 +57,76 @@ const phrases = [
   { id: 49, category: "求助", jp: "写真を撮ってもらえますか？", kana: "しゃしん を とって もらえます か", romaji: "shashin o totte moraemasu ka?", en: "Could you take a photo for me?", note: "A natural request to another traveler." },
   { id: 50, category: "求助", jp: "道に迷いました", kana: "みち に まよいました", romaji: "michi ni mayoimashita", en: "I'm lost.", note: "Literally: I lost my way." },
   { id: 51, category: "求助", jp: "助けてください", kana: "たすけて ください", romaji: "tasukete kudasai", en: "Please help me.", note: "Use in a serious or urgent situation." },
-  { id: 52, category: "求助", jp: "病院はどこですか？", kana: "びょういん は どこ です か", romaji: "byōin wa doko desu ka?", en: "Where is the hospital?", note: "病院 means hospital." }
+  { id: 52, category: "求助", jp: "病院はどこですか？", kana: "びょういん は どこ です か", romaji: "byōin wa doko desu ka?", en: "Where is the hospital?", note: "病院 means hospital." },
+
+  { id: 53, category: "回复", jp: "はい", kana: "はい", romaji: "hai", en: "Yes.", note: "The standard polite yes." },
+  { id: 54, category: "回复", jp: "いいえ", kana: "いいえ", romaji: "iie", en: "No.", note: "A direct no; ちょっと… is often softer." },
+  { id: 55, category: "回复", jp: "そうです", kana: "そう です", romaji: "sō desu", en: "That's right.", note: "Confirms that what the other person said is correct." },
+  { id: 56, category: "回复", jp: "そうですね", kana: "そう です ね", romaji: "sō desu ne", en: "That's true / Let me see.", note: "Also buys you a moment to think." },
+  { id: 57, category: "回复", jp: "もちろんです", kana: "もちろん です", romaji: "mochiron desu", en: "Of course.", note: "A warm, confident yes." },
+  { id: 58, category: "回复", jp: "いいですよ", kana: "いい です よ", romaji: "ii desu yo", en: "Sure / That's fine.", note: "A natural way to grant permission." },
+  { id: 59, category: "回复", jp: "ちょっと…", kana: "ちょっと", romaji: "chotto…", en: "That's a little difficult…", note: "A very Japanese soft refusal. Let your tone trail off." },
+  { id: 60, category: "回复", jp: "たぶん", kana: "たぶん", romaji: "tabun", en: "Maybe / Probably.", note: "Use when you are not completely sure." },
+  { id: 61, category: "回复", jp: "まだです", kana: "まだ です", romaji: "mada desu", en: "Not yet.", note: "A short reply to questions with もう, meaning already." },
+  { id: 62, category: "回复", jp: "もう大丈夫です", kana: "もう だいじょうぶ です", romaji: "mō daijōbu desu", en: "I'm okay now / No more, thank you.", note: "Useful when someone offers more help or food." },
+  { id: 63, category: "回复", jp: "どうぞ", kana: "どうぞ", romaji: "dōzo", en: "Go ahead / Here you are.", note: "Used when offering something or letting someone proceed." },
+  { id: 64, category: "回复", jp: "こちらこそ", kana: "こちら こそ", romaji: "kochira koso", en: "Likewise / Same here.", note: "A natural reply to thanks or よろしくお願いします." },
+  { id: 65, category: "回复", jp: "気にしないでください", kana: "き に しないで ください", romaji: "ki ni shinaide kudasai", en: "Please don't worry about it.", note: "A kind response to an apology." },
+  { id: 66, category: "回复", jp: "私もです", kana: "わたし も です", romaji: "watashi mo desu", en: "Me too.", note: "も means too / also." },
+
+  { id: 67, category: "建议", jp: "一緒に行きませんか？", kana: "いっしょ に いきません か", romaji: "issho ni ikimasen ka?", en: "Would you like to go together?", note: "A polite, natural invitation." },
+  { id: 68, category: "建议", jp: "何を食べたいですか？", kana: "なに を たべたい です か", romaji: "nani o tabetai desu ka?", en: "What would you like to eat?", note: "たい expresses what someone wants to do." },
+  { id: 69, category: "建议", jp: "ラーメンはどうですか？", kana: "ラーメン は どう です か", romaji: "rāmen wa dō desu ka?", en: "How about ramen?", note: "Replace ラーメン with any suggestion." },
+  { id: 70, category: "建议", jp: "ここで休みましょう", kana: "ここ で やすみましょう", romaji: "koko de yasumimashō", en: "Let's take a break here.", note: "ましょう means let's do something." },
+  { id: 71, category: "建议", jp: "写真を撮りましょう", kana: "しゃしん を とりましょう", romaji: "shashin o torimashō", en: "Let's take a photo.", note: "A useful travel suggestion." },
+  { id: 72, category: "建议", jp: "あとで連絡します", kana: "あと で れんらく します", romaji: "ato de renraku shimasu", en: "I'll contact you later.", note: "連絡する means to contact." },
+  { id: 73, category: "建议", jp: "明日はどうですか？", kana: "あした は どう です か", romaji: "ashita wa dō desu ka?", en: "How about tomorrow?", note: "An easy way to suggest another day." },
+  { id: 74, category: "建议", jp: "何時がいいですか？", kana: "なんじ が いい です か", romaji: "nanji ga ii desu ka?", en: "What time works for you?", note: "Literally: what time is good?" },
+  { id: 75, category: "建议", jp: "七時でどうですか？", kana: "しちじ で どう です か", romaji: "shichiji de dō desu ka?", en: "How about seven o'clock?", note: "Replace 七時 with another time." },
+  { id: 76, category: "建议", jp: "賛成です", kana: "さんせい です", romaji: "sansei desu", en: "I agree.", note: "A clear way to support a suggestion." },
+  { id: 77, category: "建议", jp: "それはいい考えですね", kana: "それ は いい かんがえ です ね", romaji: "sore wa ii kangae desu ne", en: "That's a good idea.", note: "A warmer response than simply saying yes." },
+  { id: 78, category: "建议", jp: "別の日にしましょう", kana: "べつ の ひ に しましょう", romaji: "betsu no hi ni shimashō", en: "Let's do it another day.", note: "A polite way to reschedule." },
+  { id: 79, category: "建议", jp: "おすすめの場所はありますか？", kana: "おすすめ の ばしょ は あります か", romaji: "osusume no basho wa arimasu ka?", en: "Is there a place you recommend?", note: "Useful for restaurants, sights, and shops." },
+  { id: 80, category: "建议", jp: "少し考えさせてください", kana: "すこし かんがえさせて ください", romaji: "sukoshi kangaesasete kudasai", en: "Please let me think about it.", note: "A polite response when you need more time." }
 ];
 
-const categoryIcons = { 全部: "✦", 基础: "あ", 认识: "人", 餐厅: "箸", 购物: "袋", 交通: "駅", 酒店: "宿", 聊天: "話", 求助: "助" };
+const replySuggestions = {
+  11: { jp: "ジャチェンです", en: "I'm Jiachen." },
+  17: { jp: "ラーメンがおすすめです", en: "I recommend the ramen." },
+  21: { jp: "いいえ、辛くないです", en: "No, it isn't spicy." },
+  24: { jp: "はい、どうぞ", en: "Yes, go ahead." },
+  25: { jp: "はい、黒があります", en: "Yes, we have it in black." },
+  26: { jp: "はい、使えます", en: "Yes, you can." },
+  28: { jp: "あそこです", en: "It's over there." },
+  30: { jp: "はい、行きます", en: "Yes, it does." },
+  32: { jp: "三番線です", en: "Platform three." },
+  36: { jp: "こちらに書いてあります", en: "It's written here." },
+  39: { jp: "はい、元気です", en: "Yes, I'm doing well." },
+  43: { jp: "旅行が好きです", en: "I like traveling." },
+  46: { jp: "少し話せます", en: "I speak a little." },
+  49: { jp: "もちろんです", en: "Of course." },
+  52: { jp: "この道をまっすぐです", en: "Go straight down this road." },
+  67: { jp: "はい、行きましょう", en: "Yes, let's go." },
+  68: { jp: "お寿司が食べたいです", en: "I'd like to eat sushi." },
+  69: { jp: "いいですね", en: "Sounds good." },
+  73: { jp: "明日は大丈夫です", en: "Tomorrow works for me." },
+  74: { jp: "七時がいいです", en: "Seven o'clock works for me." },
+  75: { jp: "はい、大丈夫です", en: "Yes, that works." },
+  79: { jp: "この近くの公園がおすすめです", en: "I recommend the nearby park." }
+};
+
+const categoryIcons = { 全部: "✦", 基础: "あ", 回复: "答", 认识: "人", 餐厅: "箸", 购物: "袋", 交通: "駅", 酒店: "宿", 聊天: "話", 建议: "提", 求助: "助" };
 const categoryTitles = {
   全部: ["全部场景", "马上能用的日语"],
   基础: ["日常基础", "先记住这几句"],
+  回复: ["简单回应", "最短也最自然的回复"],
   认识: ["初次见面", "自然地认识新朋友"],
   餐厅: ["吃饭点单", "从进店到结账"],
   购物: ["逛街购物", "买东西不再比划"],
   交通: ["电车与出租车", "顺利到达目的地"],
   酒店: ["入住酒店", "旅行住宿常用句"],
   聊天: ["轻松聊天", "让对话继续下去"],
+  建议: ["邀请与建议", "约时间、提建议、做回应"],
   求助: ["听不懂与求助", "关键时刻说清楚"]
 };
 
@@ -128,9 +185,11 @@ function renderCategories() {
 function filteredPhrases() {
   const query = state.query.trim().toLowerCase();
   return phrases.filter(phrase => {
+    const reply = replySuggestions[phrase.id];
     const categoryMatch = state.category === "全部" || phrase.category === state.category;
     const favoriteMatch = !state.favoritesOnly || state.favorites.has(phrase.id);
-    const queryMatch = !query || [phrase.jp, phrase.kana, phrase.romaji, phrase.en, phrase.note]
+    const queryMatch = !query || [phrase.jp, phrase.kana, phrase.romaji, phrase.en, phrase.note, reply?.jp, reply?.en]
+      .filter(Boolean)
       .some(value => value.toLowerCase().includes(query));
     return categoryMatch && favoriteMatch && queryMatch;
   });
@@ -157,6 +216,18 @@ function render() {
     card.querySelector(".english").textContent = phrase.en;
     card.querySelector(".note").textContent = phrase.note;
 
+    const reply = replySuggestions[phrase.id];
+    const replyButton = card.querySelector(".reply-suggestion");
+    if (reply) {
+      replyButton.classList.remove("hidden");
+      replyButton.querySelector(".reply-japanese").textContent = reply.jp;
+      replyButton.querySelector(".reply-english").textContent = reply.en;
+      replyButton.addEventListener("click", event => {
+        event.stopPropagation();
+        speakPhrase(phrase, reply.jp);
+      });
+    }
+
     const favorite = card.querySelector(".favorite-button");
     favorite.textContent = state.favorites.has(phrase.id) ? "♥" : "♡";
     favorite.classList.toggle("saved", state.favorites.has(phrase.id));
@@ -178,7 +249,7 @@ function render() {
   updateProgress();
 }
 
-function speakPhrase(phrase) {
+function speakPhrase(phrase, spokenText = phrase.jp) {
   if (!("speechSynthesis" in window)) {
     alert("这个浏览器不支持语音朗读。建议使用 Safari 或 Chrome。");
     return;
@@ -187,7 +258,7 @@ function speakPhrase(phrase) {
   state.activeId = phrase.id;
   state.practiced.add(phrase.id);
   localStorage.setItem(todayKey, JSON.stringify([...state.practiced]));
-  nowPlayingText.textContent = phrase.jp;
+  nowPlayingText.textContent = spokenText;
   nowPlaying.classList.remove("hidden");
   render();
 
@@ -195,7 +266,7 @@ function speakPhrase(phrase) {
   let count = 0;
   const play = () => {
     if (state.activeId !== phrase.id) return;
-    const utterance = new SpeechSynthesisUtterance(phrase.jp);
+    const utterance = new SpeechSynthesisUtterance(spokenText);
     utterance.lang = "ja-JP";
     utterance.rate = state.speed;
     utterance.pitch = 1;
