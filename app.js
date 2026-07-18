@@ -104,7 +104,7 @@ const kanaItems = kanaRows.flatMap(row => row.items.map(item => ({
 const state = {
   group: "basic",
   query: "",
-  speed: 0.82,
+  speed: 0.72,
   repeat: false,
   quiz: false,
   favorites: new Set(JSON.parse(localStorage.getItem("katakana-favorites") || "[]")),
@@ -143,7 +143,7 @@ function speak(text, markKana = text) {
     return;
   }
   speechSynthesis.cancel();
-  state.activeText = text;
+  state.activeText = markKana;
   state.practiced.add(markKana);
   localStorage.setItem(todayKey(), JSON.stringify([...state.practiced]));
   nowPlayingText.textContent = text;
@@ -161,13 +161,17 @@ function speak(text, markKana = text) {
     if (voice) utterance.voice = voice;
     utterance.onend = () => {
       count += 1;
-      if (count < total && state.activeText === text) setTimeout(play, 420);
+      if (count < total && state.activeText === markKana) setTimeout(play, 420);
       else stopSpeaking(false);
     };
     utterance.onerror = () => stopSpeaking(false);
     speechSynthesis.speak(utterance);
   };
   play();
+}
+
+function elongatedKana(kana) {
+  return kana === "ン" ? "ンン" : `${kana}ー`;
 }
 
 function stopSpeaking(cancel = true) {
@@ -227,7 +231,7 @@ function renderCards() {
     card.dataset.kana = item.kana;
     card.querySelector(".kana-symbol").textContent = item.kana;
     card.querySelector(".romaji").textContent = item.romaji;
-    kanaButton.addEventListener("click", () => speak(item.kana));
+    kanaButton.addEventListener("click", () => speak(elongatedKana(item.kana), item.kana));
 
     favoriteButton.textContent = state.favorites.has(item.kana) ? "♥" : "♡";
     favoriteButton.classList.toggle("saved", state.favorites.has(item.kana));
@@ -253,7 +257,7 @@ function renderCards() {
     });
 
     card.addEventListener("keydown", event => {
-      if (event.key === "Enter" && event.target === card) speak(item.kana);
+      if (event.key === "Enter" && event.target === card) speak(elongatedKana(item.kana), item.kana);
     });
     grid.append(card);
   });
