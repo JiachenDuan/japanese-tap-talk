@@ -1,4 +1,4 @@
-const kanaRows = [
+const katakanaRows = [
   {
     id: "basic",
     label: "基础",
@@ -88,27 +88,150 @@ const kanaRows = [
   }
 ];
 
-const groups = [
-  { id: "all", label: "全部", meta: "全部片假名", title: "基础 + 浊音" },
-  ...kanaRows.map(row => ({ id: row.id, label: row.label, meta: row.meta, title: row.title })),
-  { id: "favorites", label: "收藏", meta: "我的收藏", title: "反复练这些" }
+const hiraganaRows = [
+  {
+    id: "basic",
+    label: "基础",
+    meta: "五十音基础",
+    title: "あ行到わ行",
+    items: [
+      ["あ", "a", [["あめ", "ame", "雨/糖"], ["あさ", "asa", "早上"], ["あか", "aka", "红色"]]],
+      ["い", "i", [["いぬ", "inu", "狗"], ["いす", "isu", "椅子"], ["いい", "ii", "好的"]]],
+      ["う", "u", [["うみ", "umi", "海"], ["うた", "uta", "歌"], ["うえ", "ue", "上面"]]],
+      ["え", "e", [["えき", "eki", "车站"], ["えんぴつ", "enpitsu", "铅笔"], ["えいが", "eiga", "电影"]]],
+      ["お", "o", [["おちゃ", "ocha", "茶"], ["おかね", "okane", "钱"], ["おにぎり", "onigiri", "饭团"]]],
+      ["か", "ka", [["かさ", "kasa", "伞"], ["かばん", "kaban", "包"], ["かお", "kao", "脸"]]],
+      ["き", "ki", [["きょう", "kyou", "今天"], ["きのう", "kinou", "昨天"], ["きもち", "kimochi", "心情"]]],
+      ["く", "ku", [["くるま", "kuruma", "车"], ["くつ", "kutsu", "鞋"], ["くすり", "kusuri", "药"]]],
+      ["け", "ke", [["けさ", "kesa", "今早"], ["けいたい", "keitai", "手机"], ["けんか", "kenka", "吵架"]]],
+      ["こ", "ko", [["こども", "kodomo", "孩子"], ["ここ", "koko", "这里"], ["ことば", "kotoba", "语言"]]],
+      ["さ", "sa", [["さかな", "sakana", "鱼"], ["さとう", "satou", "糖"], ["さくら", "sakura", "樱花"]]],
+      ["し", "shi", [["しごと", "shigoto", "工作"], ["しお", "shio", "盐"], ["しろ", "shiro", "白色"]]],
+      ["す", "su", [["すし", "sushi", "寿司"], ["すき", "suki", "喜欢"], ["すぐ", "sugu", "马上"]]],
+      ["せ", "se", [["せんせい", "sensei", "老师"], ["せかい", "sekai", "世界"], ["せき", "seki", "座位/咳嗽"]]],
+      ["そ", "so", [["そら", "sora", "天空"], ["そこ", "soko", "那里"], ["そうじ", "souji", "打扫"]]],
+      ["た", "ta", [["たべる", "taberu", "吃"], ["たまご", "tamago", "鸡蛋"], ["たかい", "takai", "贵/高"]]],
+      ["ち", "chi", [["ちず", "chizu", "地图"], ["ちかてつ", "chikatetsu", "地铁"], ["ちいさい", "chiisai", "小的"]]],
+      ["つ", "tsu", [["つくえ", "tsukue", "桌子"], ["つき", "tsuki", "月亮"], ["つかう", "tsukau", "使用"]]],
+      ["て", "te", [["てがみ", "tegami", "信"], ["てんき", "tenki", "天气"], ["て", "te", "手"]]],
+      ["と", "to", [["ともだち", "tomodachi", "朋友"], ["とけい", "tokei", "钟表"], ["ところ", "tokoro", "地方"]]],
+      ["な", "na", [["なつ", "natsu", "夏天"], ["なまえ", "namae", "名字"], ["なに", "nani", "什么"]]],
+      ["に", "ni", [["にほん", "nihon", "日本"], ["にく", "niku", "肉"], ["にわ", "niwa", "院子"]]],
+      ["ぬ", "nu", [["ぬま", "numa", "沼泽"], ["ぬの", "nuno", "布"], ["ぬるい", "nurui", "温的"]]],
+      ["ね", "ne", [["ねこ", "neko", "猫"], ["ねる", "neru", "睡觉"], ["ねだん", "nedan", "价格"]]],
+      ["の", "no", [["のむ", "nomu", "喝"], ["のり", "nori", "海苔/胶水"], ["のこる", "nokoru", "剩下"]]],
+      ["は", "ha", [["はな", "hana", "花/鼻子"], ["はし", "hashi", "桥/筷子"], ["はやい", "hayai", "快/早"]]],
+      ["ひ", "hi", [["ひと", "hito", "人"], ["ひる", "hiru", "中午"], ["ひこうき", "hikouki", "飞机"]]],
+      ["ふ", "fu", [["ふゆ", "fuyu", "冬天"], ["ふく", "fuku", "衣服"], ["ふとん", "futon", "被褥"]]],
+      ["へ", "he", [["へや", "heya", "房间"], ["へた", "heta", "不擅长"], ["へん", "hen", "奇怪"]]],
+      ["ほ", "ho", [["ほん", "hon", "书"], ["ほし", "hoshi", "星星"], ["ほしい", "hoshii", "想要"]]],
+      ["ま", "ma", [["まち", "machi", "城市"], ["まいにち", "mainichi", "每天"], ["まど", "mado", "窗户"]]],
+      ["み", "mi", [["みず", "mizu", "水"], ["みせ", "mise", "店"], ["みち", "michi", "路"]]],
+      ["む", "mu", [["むずかしい", "muzukashii", "难的"], ["むし", "mushi", "虫"], ["むら", "mura", "村子"]]],
+      ["め", "me", [["めがね", "megane", "眼镜"], ["め", "me", "眼睛"], ["めいし", "meishi", "名片"]]],
+      ["も", "mo", [["もも", "momo", "桃子"], ["もんだい", "mondai", "问题"], ["もしもし", "moshimoshi", "喂"]]],
+      ["や", "ya", [["やさい", "yasai", "蔬菜"], ["やま", "yama", "山"], ["やすい", "yasui", "便宜"]]],
+      ["ゆ", "yu", [["ゆき", "yuki", "雪"], ["ゆび", "yubi", "手指"], ["ゆうびん", "yuubin", "邮政"]]],
+      ["よ", "yo", [["よる", "yoru", "晚上"], ["よむ", "yomu", "读"], ["よこ", "yoko", "旁边"]]],
+      ["ら", "ra", [["らいねん", "rainen", "明年"], ["らいげつ", "raigetsu", "下个月"], ["らく", "raku", "轻松"]]],
+      ["り", "ri", [["りんご", "ringo", "苹果"], ["りょうり", "ryouri", "料理"], ["りゆう", "riyuu", "理由"]]],
+      ["る", "ru", [["るす", "rusu", "不在家"], ["みる", "miru", "看"], ["はる", "haru", "春天"]]],
+      ["れ", "re", [["れい", "rei", "零/例子"], ["れんしゅう", "renshuu", "练习"], ["れきし", "rekishi", "历史"]]],
+      ["ろ", "ro", [["ろく", "roku", "六"], ["ろうか", "rouka", "走廊"], ["ふろ", "furo", "浴室"]]],
+      ["わ", "wa", [["わたし", "watashi", "我"], ["わかる", "wakaru", "明白"], ["わるい", "warui", "坏的"]]],
+      ["を", "o", [["みずをのむ", "mizu o nomu", "喝水"], ["ほんをよむ", "hon o yomu", "读书"], ["えいがをみる", "eiga o miru", "看电影"]]],
+      ["ん", "n", [["ほん", "hon", "书"], ["にほん", "nihon", "日本"], ["みかん", "mikan", "橘子"]]]
+    ]
+  },
+  {
+    id: "dakuten",
+    label: "浊音",
+    meta: "浊音与半浊音",
+    title: "が行到ぱ行",
+    items: [
+      ["が", "ga", [["がっこう", "gakkou", "学校"], ["がいこく", "gaikoku", "外国"], ["かがみ", "kagami", "镜子"]]],
+      ["ぎ", "gi", [["ぎんこう", "ginkou", "银行"], ["ぎゅうにゅう", "gyuunyuu", "牛奶"], ["かぎ", "kagi", "钥匙"]]],
+      ["ぐ", "gu", [["ぐあい", "guai", "状态"], ["ぐんて", "gunte", "棉手套"], ["どうぐ", "dougu", "工具"]]],
+      ["げ", "ge", [["げんき", "genki", "精神/健康"], ["げつようび", "getsuyoubi", "星期一"], ["かげ", "kage", "影子"]]],
+      ["ご", "go", [["ごはん", "gohan", "饭"], ["ごご", "gogo", "下午"], ["りんご", "ringo", "苹果"]]],
+      ["ざ", "za", [["ざっし", "zasshi", "杂志"], ["ざんねん", "zannen", "遗憾"], ["せいざ", "seiza", "星座"]]],
+      ["じ", "ji", [["じかん", "jikan", "时间"], ["じてんしゃ", "jitensha", "自行车"], ["そうじ", "souji", "打扫"]]],
+      ["ず", "zu", [["みず", "mizu", "水"], ["ちず", "chizu", "地图"], ["ずっと", "zutto", "一直"]]],
+      ["ぜ", "ze", [["ぜんぶ", "zenbu", "全部"], ["ぜったい", "zettai", "绝对"], ["かぜ", "kaze", "风/感冒"]]],
+      ["ぞ", "zo", [["かぞく", "kazoku", "家人"], ["ぞう", "zou", "大象"], ["どうぞ", "douzo", "请"]]],
+      ["だ", "da", [["だいがく", "daigaku", "大学"], ["だれ", "dare", "谁"], ["くだもの", "kudamono", "水果"]]],
+      ["ぢ", "ji", [["ちぢむ", "chijimu", "缩小"], ["はなぢ", "hanaji", "鼻血"], ["ぢから", "jikara", "力量强调写法"]]],
+      ["づ", "zu", [["つづく", "tsuzuku", "继续"], ["かたづける", "katazukeru", "收拾"], ["みかづき", "mikazuki", "三日月"]]],
+      ["で", "de", [["でんしゃ", "densha", "电车"], ["でかける", "dekakeru", "出门"], ["うで", "ude", "手臂"]]],
+      ["ど", "do", [["どこ", "doko", "哪里"], ["どようび", "doyoubi", "星期六"], ["まど", "mado", "窗户"]]],
+      ["ば", "ba", [["ばんごはん", "bangohan", "晚饭"], ["ばしょ", "basho", "地方"], ["ばら", "bara", "玫瑰"]]],
+      ["び", "bi", [["びょういん", "byouin", "医院"], ["びじゅつかん", "bijutsukan", "美术馆"], ["ゆび", "yubi", "手指"]]],
+      ["ぶ", "bu", [["ぶた", "buta", "猪"], ["ぶんか", "bunka", "文化"], ["だいじょうぶ", "daijoubu", "没关系"]]],
+      ["べ", "be", [["べんきょう", "benkyou", "学习"], ["たべる", "taberu", "吃"], ["べつ", "betsu", "别的"]]],
+      ["ぼ", "bo", [["ぼうし", "boushi", "帽子"], ["ぼく", "boku", "我"], ["ぼんやり", "bonyari", "发呆"]]],
+      ["ぱ", "pa", [["ぱん", "pan", "面包"], ["ぱちぱち", "pachipachi", "啪嗒啪嗒"], ["しょっぱい", "shoppai", "咸的"]]],
+      ["ぴ", "pi", [["ぴったり", "pittari", "正合适"], ["えんぴつ", "enpitsu", "铅笔"], ["ぴかぴか", "pikapika", "闪亮"]]],
+      ["ぷ", "pu", [["ぷりん", "purin", "布丁"], ["おんぷ", "onpu", "音符"], ["ぷかぷか", "pukapuka", "漂浮"]]],
+      ["ぺ", "pe", [["ぺこぺこ", "pekopeko", "肚子饿"], ["ぺらぺら", "perapera", "流利"], ["ぺん", "pen", "笔"]]],
+      ["ぽ", "po", [["さんぽ", "sanpo", "散步"], ["ぽかぽか", "pokapoka", "暖烘烘"], ["しっぽ", "shippo", "尾巴"]]]
+    ]
+  }
 ];
 
-const kanaItems = kanaRows.flatMap(row => row.items.map(item => ({
-  group: row.id,
-  kana: item[0],
-  romaji: item[1],
-  words: item[2].map(([jp, romaji, zh]) => ({ jp, romaji, zh }))
-})));
+const scripts = {
+  hiragana: {
+    rows: hiraganaRows,
+    name: "平假名",
+    mark: "あ",
+    subtitle: "Hiragana Tap Reader",
+    title: "点一下平假名，马上听发音。",
+    description: "每个平假名配 3 个常用词。先记声音，再用单词把它钉住。",
+    search: "搜索 あ、a、あめ、雨...",
+    empty: "换个平假名、罗马音或中文意思试试。",
+    storagePrefix: "hiragana"
+  },
+  katakana: {
+    rows: katakanaRows,
+    name: "片假名",
+    mark: "ア",
+    subtitle: "Katakana Tap Reader",
+    title: "点一下片假名，马上听发音。",
+    description: "每个片假名配 3 个常用词。先记声音，再用单词把它钉住。",
+    search: "搜索 ア、a、アイス、冰淇淋...",
+    empty: "换个片假名、罗马音或中文意思试试。",
+    storagePrefix: "katakana"
+  }
+};
+
+function makeGroups(rows, scriptName) {
+  return [
+    { id: "all", label: "全部", meta: `全部${scriptName}`, title: "基础 + 浊音" },
+    ...rows.map(row => ({ id: row.id, label: row.label, meta: row.meta, title: row.title })),
+    { id: "favorites", label: "收藏", meta: "我的收藏", title: "反复练这些" }
+  ];
+}
+
+function makeItems(rows) {
+  return rows.flatMap(row => row.items.map(item => ({
+    group: row.id,
+    kana: item[0],
+    romaji: item[1],
+    words: item[2].map(([jp, romaji, zh]) => ({ jp, romaji, zh }))
+  })));
+}
+
+let groups = makeGroups(hiraganaRows, scripts.hiragana.name);
+let kanaItems = makeItems(hiraganaRows);
 
 const state = {
+  script: "hiragana",
   group: "basic",
   query: "",
   speed: 0.58,
   repeat: false,
   quiz: false,
-  favorites: new Set(JSON.parse(localStorage.getItem("katakana-favorites") || "[]")),
-  practiced: new Set(JSON.parse(localStorage.getItem(todayKey()) || "[]")),
+  favorites: new Set(),
+  practiced: new Set(),
   activeText: ""
 };
 
@@ -123,7 +246,40 @@ let deferredInstallPrompt;
 let speechToken = 0;
 
 function todayKey() {
-  return `katakana-practiced-${new Date().toISOString().slice(0, 10)}`;
+  return `${scripts[state.script].storagePrefix}-practiced-${new Date().toISOString().slice(0, 10)}`;
+}
+
+function favoritesKey() {
+  return `${scripts[state.script].storagePrefix}-favorites`;
+}
+
+function loadStoredPractice() {
+  state.favorites = new Set(JSON.parse(localStorage.getItem(favoritesKey()) || "[]"));
+  state.practiced = new Set(JSON.parse(localStorage.getItem(todayKey()) || "[]"));
+}
+
+function setScript(script) {
+  state.script = script;
+  const config = scripts[state.script];
+  groups = makeGroups(config.rows, config.name);
+  kanaItems = makeItems(config.rows);
+  state.group = "basic";
+  state.query = "";
+  state.activeText = "";
+  loadStoredPractice();
+  document.querySelector("#brandMark").textContent = config.mark;
+  document.querySelector("#brandName").textContent = `${config.name}点读`;
+  document.querySelector("#brandSubtitle").textContent = config.subtitle;
+  document.querySelector("#pageTitle").textContent = config.title;
+  document.querySelector("#pageSubtitle").textContent = config.description;
+  document.querySelector("#searchInput").placeholder = config.search;
+  document.querySelector("#searchInput").value = "";
+  document.querySelector("#groupTabs").setAttribute("aria-label", `${config.name}分组`);
+  document.querySelector("#emptyHint").textContent = config.empty;
+  document.querySelector("#favoritesButton").setAttribute("aria-pressed", "false");
+  document.querySelectorAll(".script-button").forEach(button => {
+    button.classList.toggle("active", button.dataset.script === state.script);
+  });
 }
 
 function loadVoices() {
@@ -210,7 +366,7 @@ function speakWord(word, markKana) {
 }
 
 function elongatedKana(kana) {
-  return kana === "ン" ? "ンン" : `${kana}ー`;
+  return kana === "ン" || kana === "ん" ? `${kana}${kana}` : `${kana}ー`;
 }
 
 function stopSpeaking(cancel = true) {
@@ -279,7 +435,7 @@ function renderCards() {
       event.stopPropagation();
       if (state.favorites.has(item.kana)) state.favorites.delete(item.kana);
       else state.favorites.add(item.kana);
-      localStorage.setItem("katakana-favorites", JSON.stringify([...state.favorites]));
+      localStorage.setItem(favoritesKey(), JSON.stringify([...state.favorites]));
       render();
     });
 
@@ -324,6 +480,15 @@ function updateProgress() {
 document.querySelector("#searchInput").addEventListener("input", event => {
   state.query = event.target.value;
   renderCards();
+});
+
+document.querySelectorAll(".script-button").forEach(button => {
+  button.addEventListener("click", () => {
+    if (button.dataset.script === state.script) return;
+    stopSpeaking();
+    setScript(button.dataset.script);
+    render();
+  });
 });
 
 document.querySelectorAll(".speed-button").forEach(button => {
@@ -372,4 +537,6 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
 
+loadStoredPractice();
+setScript("hiragana");
 render();

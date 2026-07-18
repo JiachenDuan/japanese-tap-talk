@@ -1,7 +1,7 @@
 {
-  "name": "片假名点读",
-  "short_name": "片假名",
-  "description": "点击片假名听发音，并学习每个片假名对应的三个常用词。",
+  "name": "假名点读",
+  "short_name": "假名",
+  "description": "点击平假名或片假名听发音，并学习每个假名对应的三个常用词。",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f7f3eb",

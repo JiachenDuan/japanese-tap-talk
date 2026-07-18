@@ -4,20 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f7f3eb" />
-    <meta name="description" content="点击片假名听发音，并学习每个片假名对应的三个常用词。" />
+    <meta name="description" content="点击平假名或片假名听发音，并学习每个假名对应的三个常用词。" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
-    <title>片假名点读</title>
+    <title>平假名点读</title>
   </head>
   <body>
     <div class="grain"></div>
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark">ア</span>
+        <span id="brandMark" class="brand-mark">あ</span>
         <div>
-          <strong>片假名点读</strong>
-          <small>Katakana Tap Reader</small>
+          <strong id="brandName">平假名点读</strong>
+          <small id="brandSubtitle">Hiragana Tap Reader</small>
         </div>
       </div>
       <button id="installButton" class="install-button hidden" type="button">安装</button>
@@ -27,8 +27,8 @@
       <section class="hero" aria-labelledby="pageTitle">
         <div>
           <p class="eyebrow">TAP · LISTEN · WORDS</p>
-          <h1 id="pageTitle">点一下片假名，马上听发音。</h1>
-          <p class="subtitle">每个片假名配 3 个常用词。先记声音，再用单词把它钉住。</p>
+          <h1 id="pageTitle">点一下平假名，马上听发音。</h1>
+          <p id="pageSubtitle" class="subtitle">每个平假名配 3 个常用词。先记声音，再用单词把它钉住。</p>
         </div>
         <div class="practice-panel" aria-label="今日练习进度">
           <span>今日已点读</span>
@@ -40,9 +40,13 @@
       <section class="controls" aria-label="学习控制">
         <label class="search">
           <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="搜索 ア、a、アイス、冰淇淋..." autocomplete="off" />
+          <input id="searchInput" type="search" placeholder="搜索 あ、a、あめ、雨..." autocomplete="off" />
         </label>
         <div class="control-row">
+          <div class="segment script-segment" aria-label="假名">
+            <button class="script-button active" data-script="hiragana" type="button">平假名</button>
+            <button class="script-button" data-script="katakana" type="button">片假名</button>
+          </div>
           <div class="segment" aria-label="语速">
             <button class="speed-button" data-speed="0.8" type="button">正常</button>
             <button class="speed-button active" data-speed="0.58" type="button">慢速</button>
@@ -54,7 +58,7 @@
         </div>
       </section>
 
-      <section id="groupTabs" class="group-tabs" aria-label="片假名分组"></section>
+      <section id="groupTabs" class="group-tabs" aria-label="平假名分组"></section>
 
       <section class="section-title">
         <div>
@@ -67,7 +71,7 @@
       <section id="kanaGrid" class="kana-grid" aria-live="polite"></section>
       <div id="emptyState" class="empty-state hidden">
         <strong>没有找到</strong>
-        <p>换个片假名、罗马音或中文意思试试。</p>
+        <p id="emptyHint">换个平假名、罗马音或中文意思试试。</p>
       </div>
     </main>
 
@@ -83,7 +87,7 @@
     <template id="kanaTemplate">
       <article class="kana-card" tabindex="0">
         <div class="card-head">
-          <button class="kana-main" type="button" aria-label="播放片假名">
+          <button class="kana-main" type="button" aria-label="播放假名">
             <span class="kana-symbol"></span>
             <span class="romaji"></span>
           </button>
