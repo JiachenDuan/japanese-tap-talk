@@ -104,7 +104,7 @@ const kanaItems = kanaRows.flatMap(row => row.items.map(item => ({
 const state = {
   group: "basic",
   query: "",
-  speed: 0.72,
+  speed: 0.58,
   repeat: false,
   quiz: false,
   favorites: new Set(JSON.parse(localStorage.getItem("katakana-favorites") || "[]")),
@@ -120,6 +120,7 @@ const nowPlaying = document.querySelector("#nowPlaying");
 const nowPlayingText = document.querySelector("#nowPlayingText");
 let voices = [];
 let deferredInstallPrompt;
+let speechToken = 0;
 
 function todayKey() {
   return `katakana-practiced-${new Date().toISOString().slice(0, 10)}`;
@@ -137,37 +138,75 @@ function bestJapaneseVoice() {
   return japaneseVoices.find(voice => /Kyoko|O-ren|Nanami|Google 日本語|Microsoft Haruka/i.test(voice.name)) || japaneseVoices[0] || null;
 }
 
-function speak(text, markKana = text) {
+function makeUtterance(text, rate = state.speed) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "ja-JP";
+  utterance.rate = rate;
+  utterance.pitch = 1.04;
+  utterance.volume = 1;
+  const voice = bestJapaneseVoice();
+  if (voice) utterance.voice = voice;
+  return utterance;
+}
+
+function speakSequence(parts, markKana, displayText) {
   if (!("speechSynthesis" in window)) {
     alert("这个浏览器不支持语音朗读。建议使用 Safari 或 Chrome。");
     return;
   }
   speechSynthesis.cancel();
+  const token = ++speechToken;
   state.activeText = markKana;
   state.practiced.add(markKana);
   localStorage.setItem(todayKey(), JSON.stringify([...state.practiced]));
-  nowPlayingText.textContent = text;
+  nowPlayingText.textContent = displayText;
   nowPlaying.classList.remove("hidden");
   renderCards();
 
   const total = state.repeat ? 3 : 1;
   let count = 0;
-  const play = () => {
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "ja-JP";
-    utterance.rate = state.speed;
-    utterance.pitch = 1;
-    const voice = bestJapaneseVoice();
-    if (voice) utterance.voice = voice;
-    utterance.onend = () => {
+
+  const playPart = index => {
+    if (token !== speechToken || state.activeText !== markKana) return;
+    if (index >= parts.length) {
       count += 1;
-      if (count < total && state.activeText === markKana) setTimeout(play, 420);
+      if (count < total && state.activeText === markKana) setTimeout(() => playPart(0), 540);
       else stopSpeaking(false);
-    };
+      return;
+    }
+
+    const part = parts[index];
+    const utterance = makeUtterance(part.text, part.rate);
+    utterance.onend = () => setTimeout(() => playPart(index + 1), part.pause ?? 260);
     utterance.onerror = () => stopSpeaking(false);
     speechSynthesis.speak(utterance);
   };
-  play();
+
+  setTimeout(() => playPart(0), 90);
+}
+
+function speakKana(kana) {
+  const longKana = elongatedKana(kana);
+  speakSequence(
+    [
+      { text: kana, rate: Math.min(state.speed + 0.08, 0.9), pause: 280 },
+      { text: longKana, rate: state.speed, pause: 340 },
+      { text: kana, rate: Math.min(state.speed + 0.08, 0.9), pause: 180 }
+    ],
+    kana,
+    `${kana} · ${longKana}`
+  );
+}
+
+function speakWord(word, markKana) {
+  speakSequence(
+    [
+      { text: word.jp, rate: Math.max(state.speed, 0.5), pause: 360 },
+      { text: word.jp, rate: Math.max(state.speed - 0.06, 0.38), pause: 180 }
+    ],
+    markKana,
+    word.jp
+  );
 }
 
 function elongatedKana(kana) {
@@ -175,6 +214,7 @@ function elongatedKana(kana) {
 }
 
 function stopSpeaking(cancel = true) {
+  speechToken += 1;
   if (cancel && "speechSynthesis" in window) speechSynthesis.cancel();
   state.activeText = "";
   nowPlaying.classList.add("hidden");
@@ -231,7 +271,7 @@ function renderCards() {
     card.dataset.kana = item.kana;
     card.querySelector(".kana-symbol").textContent = item.kana;
     card.querySelector(".romaji").textContent = item.romaji;
-    kanaButton.addEventListener("click", () => speak(elongatedKana(item.kana), item.kana));
+    kanaButton.addEventListener("click", () => speakKana(item.kana));
 
     favoriteButton.textContent = state.favorites.has(item.kana) ? "♥" : "♡";
     favoriteButton.classList.toggle("saved", state.favorites.has(item.kana));
@@ -252,12 +292,12 @@ function renderCards() {
           <span class="word-zh">${word.zh}</span>
         </button>
       `;
-      row.querySelector("button").addEventListener("click", () => speak(word.jp, item.kana));
+      row.querySelector("button").addEventListener("click", () => speakWord(word, item.kana));
       wordList.append(row);
     });
 
     card.addEventListener("keydown", event => {
-      if (event.key === "Enter" && event.target === card) speak(elongatedKana(item.kana), item.kana);
+      if (event.key === "Enter" && event.target === card) speakKana(item.kana);
     });
     grid.append(card);
   });
